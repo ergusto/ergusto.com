@@ -39,6 +39,7 @@ test('site is assembled', async () => {
   assert.match(home, /Things I've made for the web\./)
   assert.equal(home.match(/href="\/quiz\/"/g).length, 2)
   assert.ok(!/fergus|ruston/i.test(home))
+  assert.match(home, /forked from[\s\S]*<a href="https:\/\/github\.com\/Jermolene">Jermolene<\/a>/)
 })
 
 test('published quiz carries its licence notices', async () => {
