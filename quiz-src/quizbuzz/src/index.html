@@ -818,7 +818,7 @@ function flagQuestion(){
 }
 function togglePause(){Clock.paused=!Clock.paused;$('#pausedOv').hidden=!Clock.paused;if(H.phase!=='lobby')sync();else renderHost()}
 function abandon(){Join.ov=false;Clock.ev.forEach(e=>e.dead=true);Clock.ev=[];H.cracker=null;setPhase('lobby');H.ri=-1;H.q=null;
-  H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,ready:false,out:false,hearts:0,bet:0,fx:null,perm:null}));
+  H.players.forEach(p=>Object.assign(p,{score:0,shown:0,ans:null,ok:null,ready:false,out:false,hearts:0,bet:0}));
   Clock.paused=false;$('#pausedOv').hidden=true;sync()}
 
 /* ============ what each pad sees ============ */
