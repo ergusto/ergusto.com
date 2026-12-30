@@ -15,6 +15,7 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
     const errors = []
     tab.on('pageerror', (error) => errors.push(String(error)))
     await tab.goto(`file://${page}?speed=20`)
+    assert.equal(await tab.getAttribute('.seg:has(button[data-set="game"])', 'aria-label'), 'Quiz Mode')
     await tab.click('button[data-set="game"][data-val="mm"]')
     await tab.waitForFunction('H.players.length === 5')
     await tab.click('#bStart')
