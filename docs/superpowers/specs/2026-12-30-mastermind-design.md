@@ -29,3 +29,13 @@ A general-knowledge round, passes, free-text answers.
 A separate mode (picked) or a round inside the quiz show (rejected: one-point scoring does not mix with bets, steals and the race).
 
 Turns (picked: watching the chair is the point) or everyone answering at once (rejected: faster, but nothing to watch).
+
+## Difficulty levels (added 2026-12-30)
+
+- After choosing a subject, each player chooses a level on their phone: Easy, Medium, Hard or Random. Random draws from all three.
+- A question scores by its own difficulty: easy 100, medium 200, hard 300. This replaces the flat 200.
+- A level stays open to another player only while nobody could run short of unasked questions. A Random player may draw from any level, so each level someone has to themselves must also cover every Random player on that subject. Closed levels show as taken.
+- A player who has not finished choosing when the 30 seconds run out gets Random, on a random subject if they had none.
+- The level shows beside the subject on the big screen, the phones and the final board.
+- Each subject should have at least 20 questions at each level, so two players can share a subject and level.
+

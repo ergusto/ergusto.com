@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { chromium } from 'playwright-core'
 import { buildQuiz } from '../build.mjs'
 
-test('a Mastermind game gives each player ten questions on their subject', { timeout: 240_000 }, async () => {
+test('a Mastermind game gives each player ten questions on their subject at their level', { timeout: 240_000 }, async () => {
   const page = join(mkdtempSync(join(tmpdir(), 'quiz-')), 'index.html')
   writeFileSync(page, await buildQuiz())
   const browser = await chromium.launch({ channel: 'chrome' })
@@ -20,12 +20,17 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
     await tab.waitForFunction('H.players.length === 5')
     await tab.click('#bStart')
     await tab.evaluate("H.players.forEach((p) => onHostMsg(p.id, { t: 'subject', c: 'titanic' }))")
+    const levelScreen = await tab.evaluate('padView(H.players[0])')
+    assert.equal(levelScreen.s, 'level')
+    assert.deepEqual(levelScreen.levels.map((l) => l.n), ['Easy', 'Medium', 'Hard', 'Random'])
+    await tab.evaluate("[3, 3, 0, 2, 1].forEach((d, i) => onHostMsg(H.players[i].id, { t: 'level', d }))")
+    assert.equal(await tab.evaluate('H.players[0].level'), 3)
 
     const phases = new Set()
     const asked = new Map()
     const numbered = new Set()
     for (let polls = 0; polls < 4000; polls++) {
-      const now = await tab.evaluate("({ phase: H.phase, chair: H.mm && H.mm.chair, question: H.q && { id: H.q.id, c: H.q.c }, number: H.qi + 1, chairPad: H.mm && H.mm.chair && H.phase === 'q' ? pads.find((p) => p.pid === H.mm.chair).el.innerText.toLowerCase() : '' })")
+      const now = await tab.evaluate("({ phase: H.phase, chair: H.mm && H.mm.chair, question: H.q && { id: H.q.id, c: H.q.c, d: H.q.d }, number: H.qi + 1, chairPad: H.mm && H.mm.chair && H.phase === 'q' ? pads.find((p) => p.pid === H.mm.chair).el.innerText.toLowerCase() : '' })")
       phases.add(now.phase)
       if (now.phase === 'final') break
       if (now.chairPad.includes(`question ${now.number} of 10`)) numbered.add(`${now.chair} ${now.number}`)
@@ -33,11 +38,20 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
       await tab.waitForTimeout(40)
     }
 
-    const players = await tab.evaluate('H.players.map((p) => ({ id: p.id, name: p.name, subject: p.subject, score: p.score, right: p.mmRight, ms: p.mmMs }))')
+    const players = await tab.evaluate('H.players.map((p) => ({ id: p.id, name: p.name, subject: p.subject, level: p.level, score: p.score, right: p.mmRight, ms: p.mmMs }))')
     const stage = await tab.evaluate("document.querySelector('#screen').innerText")
     assert.deepEqual(errors, [])
     for (const phase of ['mmpick', 'intro', 'q', 'reveal', 'mmdone', 'final']) assert.ok(phases.has(phase), phase)
-    assert.equal(players.filter((p) => p.subject === 'titanic').length, 4)
+    const inBank = (c, d) => tab.evaluate(([c, d]) => Bank.all.filter((q) => q.c === c && (!d || q.d === d)).length, [c, d])
+    for (const subject of new Set(players.map((p) => p.subject))) {
+      const levels = players.filter((p) => p.subject === subject).map((p) => p.level)
+      const random = levels.filter((d) => d === 0).length
+      assert.ok((await inBank(subject, 0)) >= 10 * levels.length, subject)
+      for (const d of [1, 2, 3]) {
+        const fixed = levels.filter((level) => level === d).length
+        if (fixed) assert.ok((await inBank(subject, d)) >= 10 * (fixed + random), `${subject} level ${d}`)
+      }
+    }
 
     const questions = [...asked.values()]
     assert.equal(new Set(questions.map((q) => q.id)).size, questions.length)
@@ -46,7 +60,13 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
       assert.equal(theirs.length, 10, player.name)
       for (let number = 1; number <= 10; number++) assert.ok(numbered.has(`${player.id} ${number}`), `${player.name} question ${number}`)
       assert.ok(theirs.every((q) => q.c === player.subject), player.name)
-      assert.equal(player.score, player.right * 200, player.name)
+      assert.ok([0, 1, 2, 3].includes(player.level), player.name)
+      if (player.level) {
+        assert.ok(theirs.every((q) => q.d === player.level), player.name)
+        assert.equal(player.score, player.right * player.level * 100, player.name)
+      } else {
+        assert.ok(player.score >= player.right * 100 && player.score <= player.right * 300 && player.score % 100 === 0, player.name)
+      }
       assert.ok(player.right >= 0 && player.right <= 10, player.name)
     }
 
