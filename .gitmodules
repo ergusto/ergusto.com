@@ -1,0 +1,4 @@
+[submodule "blog"]
+	path = blog
+	url = git@github.com:ergusto/jermolene-blog.git
+	branch = ergusto

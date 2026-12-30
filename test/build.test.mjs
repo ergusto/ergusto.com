@@ -4,10 +4,10 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { Script } from 'node:vm'
 import { build, buildQuiz } from '../build.mjs'
-import { bank } from '../quiz-src/quizbuzz/build-hook.mjs'
+import { bank } from '../blog/toys-src/quizbuzz/build-hook.mjs'
 
 const root = new URL('..', import.meta.url).pathname
-const quizDir = join(root, 'quiz-src/quizbuzz')
+const quizDir = join(root, 'blog/toys-src/quizbuzz')
 const dist = join(root, 'dist')
 
 function decodeBank(encoded) {

@@ -4,9 +4,13 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test",
+    "test": "node --test test/*.test.mjs",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "quiz:setup": "./scripts/quiz-setup.sh",
+    "quiz:pull": "git -C blog pull --ff-only",
+    "quiz:push": "git -C blog push",
+    "quiz:upstream": "git -C blog fetch upstream && git -C blog merge upstream/master"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1"
