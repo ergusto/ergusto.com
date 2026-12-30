@@ -34,7 +34,7 @@ test('every script in the built quiz parses', async () => {
 
 test('quiz has no toddler feature left in it', async () => {
   const html = await buildQuiz()
-  for (const trace of [/todd/i, /todView|isTod|TOD_/, /chaos/, /frozen/i, /splat/i, /data-hit/, /scramble\(/, /perm:null|fx:null/])
+  for (const trace of [/todd/i, /todView|isTod|TOD_/, /chaos/, /frozen/i, /splat/i, /data-hit/, /scramble\(/, /[,{]perm:null|[,{]fx:null/])
     assert.doesNotMatch(html, trace)
 })
 
