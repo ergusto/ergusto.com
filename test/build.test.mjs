@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { test } from 'node:test'
-import { buildQuiz } from '../build.mjs'
+import { build, buildQuiz } from '../build.mjs'
 import { bank } from '../quiz-src/quizbuzz/build-hook.mjs'
 
-const quizDir = new URL('../quiz-src/quizbuzz', import.meta.url).pathname
+const root = new URL('..', import.meta.url).pathname
+const quizDir = join(root, 'quiz-src/quizbuzz')
+const dist = join(root, 'dist')
 
 function decodeBank(encoded) {
   const key = Buffer.from('quizbuzz')
@@ -23,4 +27,15 @@ test('question bank decodes', async () => {
   const questions = decodeBank(await bank(quizDir))
   assert.ok(questions.length > 1000)
   assert.ok(questions.every((q) => q.a.length === 4 && q.a[q.k] !== undefined))
+})
+
+test('site is assembled', async () => {
+  await build()
+  for (const file of ['index.html', '404.html', 'styles.css', 'favicon.svg', 'robots.txt', 'fonts/archivo-latin-wdth-normal.woff2', 'quiz/index.html'])
+    assert.ok(existsSync(join(dist, file)), file)
+  const home = readFileSync(join(dist, 'index.html'), 'utf8')
+  assert.match(home, /<h1[^>]*>[\s\S]*Ergusto[\s\S]*<\/h1>/i)
+  assert.match(home, /Things I've made for the web\./)
+  assert.equal(home.match(/href="\/quiz\/"/g).length, 2)
+  assert.ok(!/fergus|ruston/i.test(home))
 })

@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { after, before } from './quiz-src/quizbuzz/build-hook.mjs'
@@ -6,6 +6,7 @@ import { after, before } from './quiz-src/quizbuzz/build-hook.mjs'
 const root = dirname(fileURLToPath(import.meta.url))
 const quizDir = join(root, 'quiz-src/quizbuzz')
 const quizSrcDir = join(quizDir, 'src')
+const archivoFile = 'archivo-latin-wdth-normal.woff2'
 
 // "</script" inside an inline script would end it early; "<\/script" means the same to JavaScript
 const scriptSafe = (js) => js.replace(/<\/(script)/gi, '<\\/$1')
@@ -24,3 +25,18 @@ export async function buildQuiz() {
   const withBankAndFonts = await before(source, { dir: quizDir })
   return after(await inlineScripts(withBankAndFonts, quizSrcDir))
 }
+
+export async function build() {
+  const dist = join(root, 'dist')
+  await rm(dist, { recursive: true, force: true })
+  await cp(join(root, 'site'), dist, { recursive: true })
+  await mkdir(join(dist, 'fonts'))
+  await mkdir(join(dist, 'quiz'))
+  await copyFile(
+    join(root, 'node_modules/@fontsource-variable/archivo/files', archivoFile),
+    join(dist, 'fonts', archivoFile),
+  )
+  await writeFile(join(dist, 'quiz/index.html'), await buildQuiz())
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await build()
