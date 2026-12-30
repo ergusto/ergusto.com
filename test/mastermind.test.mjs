@@ -23,10 +23,12 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
 
     const phases = new Set()
     const asked = new Map()
+    const numbered = new Set()
     for (let polls = 0; polls < 4000; polls++) {
-      const now = await tab.evaluate("({ phase: H.phase, chair: H.mm && H.mm.chair, question: H.q && { id: H.q.id, c: H.q.c } })")
+      const now = await tab.evaluate("({ phase: H.phase, chair: H.mm && H.mm.chair, question: H.q && { id: H.q.id, c: H.q.c }, number: H.qi + 1, chairPad: H.mm && H.mm.chair && H.phase === 'q' ? pads.find((p) => p.pid === H.mm.chair).el.innerText.toLowerCase() : '' })")
       phases.add(now.phase)
       if (now.phase === 'final') break
+      if (now.chairPad.includes(`question ${now.number} of 10`)) numbered.add(`${now.chair} ${now.number}`)
       if (now.phase === 'q') asked.set(`${now.chair} ${now.question.id}`, { chair: now.chair, ...now.question })
       await tab.waitForTimeout(40)
     }
@@ -42,6 +44,7 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
     for (const player of players) {
       const theirs = questions.filter((q) => q.chair === player.id)
       assert.equal(theirs.length, 10, player.name)
+      for (let number = 1; number <= 10; number++) assert.ok(numbered.has(`${player.id} ${number}`), `${player.name} question ${number}`)
       assert.ok(theirs.every((q) => q.c === player.subject), player.name)
       assert.equal(player.score, player.right * 200, player.name)
       assert.ok(player.right >= 0 && player.right <= 10, player.name)
