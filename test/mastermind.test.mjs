@@ -80,3 +80,32 @@ test('a Mastermind game gives each player ten questions on their subject at thei
     await browser.close()
   }
 })
+
+test('a Random level asks about 35% easy, 45% medium and 20% hard questions', { timeout: 60_000 }, async () => {
+  const page = join(mkdtempSync(join(tmpdir(), 'quiz-')), 'index.html')
+  writeFileSync(page, await buildQuiz())
+  const browser = await chromium.launch({ channel: 'chrome' })
+  try {
+    const tab = await browser.newPage()
+    await tab.goto(`file://${page}?speed=20`)
+    await tab.waitForFunction('H.players.length === 5')
+    const share = await tab.evaluate(() => {
+      const chair = H.players[0]
+      Object.assign(chair, { subject: 'titanic', level: 0 })
+      H.mm = { chair: chair.id, asked: new Set() }
+      const drawn = { 1: 0, 2: 0, 3: 0 }
+      for (let i = 0; i < 6000; i++) drawn[mmRandomLevel(chair)]++
+      return [1, 2, 3].map((d) => Math.round(drawn[d] / 60))
+    })
+    for (const [i, target] of [35, 45, 20].entries()) assert.ok(Math.abs(share[i] - target) <= 3, `${share}`)
+
+    const onlyHardLeft = await tab.evaluate(() => {
+      const chair = H.players[0]
+      Bank.all.filter((q) => q.c === 'titanic' && q.d !== 3).forEach((q) => H.mm.asked.add(q.id))
+      return new Set(Array.from({ length: 50 }, () => mmRandomLevel(chair))).size === 1 && mmRandomLevel(chair) === 3
+    })
+    assert.ok(onlyHardLeft)
+  } finally {
+    await browser.close()
+  }
+})

@@ -39,3 +39,4 @@ Turns (picked: watching the chair is the point) or everyone answering at once (r
 - The level shows beside the subject on the big screen, the phones and the final board.
 - Each subject should have at least 20 questions at each level, so two players can share a subject and level.
 
+- Random draws each question 35% easy, 45% medium, 20% hard (the mix the question brief aims for), whatever the subject holds at each level. A level with no unasked questions left drops out of the draw.
