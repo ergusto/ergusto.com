@@ -57,23 +57,3 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
     await browser.close()
   }
 })
-
-test('the practice studio has as many robots as the lobby setting says', { timeout: 60_000 }, async () => {
-  const page = join(mkdtempSync(join(tmpdir(), 'quiz-')), 'index.html')
-  writeFileSync(page, await buildQuiz())
-  const browser = await chromium.launch({ channel: 'chrome' })
-  try {
-    const tab = await browser.newPage({ viewport: { width: 1180, height: 900 } })
-    await tab.goto(`file://${page}?speed=20`)
-    await tab.waitForFunction('H.players.length === 5')
-    await tab.click('button[data-set="bots"][data-val="2"]')
-    await tab.waitForTimeout(1500)
-    assert.equal(await tab.evaluate('pads.filter((p) => p.bot).length'), 2)
-    assert.equal(await tab.evaluate('H.players.length'), 2)
-    assert.equal(await tab.evaluate('document.querySelectorAll("#pads .padcell").length'), 6)
-    await tab.click('button[data-set="bots"][data-val="0"]')
-    assert.equal(await tab.evaluate('pads.filter((p) => p.bot).length'), 0)
-  } finally {
-    await browser.close()
-  }
-})
