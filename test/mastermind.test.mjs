@@ -22,7 +22,7 @@ test('a Mastermind game gives each player ten questions on their subject at thei
     await tab.evaluate("H.players.forEach((p) => onHostMsg(p.id, { t: 'subject', c: 'titanic' }))")
     const levelScreen = await tab.evaluate('padView(H.players[0])')
     assert.equal(levelScreen.s, 'level')
-    assert.deepEqual(levelScreen.levels.map((l) => l.n), ['Easy', 'Medium', 'Hard', 'Random'])
+    assert.deepEqual(levelScreen.levels.map((l) => l.n), ['Random', 'Easy', 'Medium', 'Hard'])
     await tab.evaluate("[3, 3, 0, 2, 1].forEach((d, i) => onHostMsg(H.players[i].id, { t: 'level', d }))")
     assert.equal(await tab.evaluate('H.players[0].level'), 3)
 
