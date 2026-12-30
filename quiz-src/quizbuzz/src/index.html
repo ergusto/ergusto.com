@@ -180,9 +180,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .pad .tgt span:last-child{font:400 16px var(--f-label);align-self:center}
 .pad input{width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:16px;font:600 24px var(--f-body);background:var(--cream);color:var(--ink);text-align:center}
 .pad .go{border:0;border-radius:22px;padding:18px;background:var(--tangerine);color:var(--ink);font:400 30px var(--f-display);box-shadow:inset 0 -6px 0 #0003}
-.pad.toddler{background:radial-gradient(circle at 50% 45%,var(--peacock),var(--deep))}
-.bigred{margin:auto;width:270px;height:270px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#ff9a7a,var(--coral) 45%,#9b2e20);box-shadow:0 14px 0 #5e1a12,0 20px 40px #0008;font:400 64px var(--f-display);color:#fff;text-shadow:3px 3px 0 #0004;transition:transform .08s,box-shadow .08s}
-.bigred:active,.bigred.down{transform:translateY(10px);box-shadow:0 4px 0 #5e1a12,0 8px 20px #0008}
 .wob{animation:wob .5s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 /* ---------- lobby tutorial (attract loop on the studio screen) ---------- */
@@ -239,10 +236,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .tworth b{display:block;font:400 130px/1.05 var(--f-display);color:var(--tangerine);letter-spacing:0;font-variant-numeric:tabular-nums;text-shadow:4px 4px 0 var(--plum)}
 .tlamps{position:absolute;left:30px;right:30px;bottom:40px;display:flex;justify-content:center;gap:8px}
 .tpen{position:absolute;left:0;right:0;bottom:0;text-align:center;font:600 20px var(--f-body);color:var(--coral)}
-/* toddler */
-.tred{position:absolute;left:100px;top:40px;width:200px;height:200px;font-size:48px;animation:press 2.4s .6s infinite}
-@keyframes press{0%,30%,100%{transform:none;box-shadow:0 14px 0 #5e1a12,0 20px 40px #0008}12%{transform:translateY(10px);box-shadow:0 4px 0 #5e1a12,0 8px 20px #0008}}
-.tx2{position:absolute;right:62px;top:20px;background:var(--mustard);color:var(--ink);font:400 40px/1 var(--f-display);padding:16px 14px;border-radius:50%;box-shadow:0 5px 0 #0004;opacity:0;animation:bang .5s 1.1s forwards}
 /* fair play */
 .tbank{position:absolute;inset:20px 0 0;text-align:center}
 .tbank b{display:block;font:400 150px/1 var(--f-label);color:var(--peacock);letter-spacing:-4px;font-variant-numeric:tabular-nums}
@@ -309,7 +302,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .pad .tnav{flex:1;border:0;border-radius:20px;padding:14px;background:var(--tangerine);color:var(--ink);font:400 22px var(--f-display);box-shadow:inset 0 -5px 0 #0003}
 .pad .tnavs .tnav.ghost{flex:.6}
 .pad .tnav.ghost{flex:none;background:none;color:var(--cream);box-shadow:inset 0 0 0 2px #ffffff40;font:600 17px var(--f-body)}
-/* ---------- new rounds, toddler attacks, modes ---------- */
+/* ---------- new rounds, modes ---------- */
 .pad{position:relative}
 .setting.wide{flex-basis:100%;justify-content:center;flex-wrap:wrap}
 .lineup{font:600 14px var(--f-body);color:var(--cream)}
@@ -323,17 +316,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .pod.out .name{text-decoration:line-through}
 .pod.away{opacity:.55}
 .pod .awaytag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:400 14px var(--f-label);letter-spacing:2px;color:var(--mustard);text-transform:uppercase}
-.pod.spin{animation:podspin .9s ease-in-out}
-@keyframes podspin{50%{transform:rotate(14deg) scale(1.05)}75%{transform:rotate(-10deg)}}
-.pod .splatfx{position:absolute;left:4px;right:4px;top:30px;height:96px;pointer-events:none;
-  background:radial-gradient(circle at 50% 48%,#fff6d8 0 34px,#0000 35px),radial-gradient(circle at 26% 40%,#f3dfa6 0 26px,#0000 27px),radial-gradient(circle at 76% 34%,#f3dfa6 0 22px,#0000 23px),radial-gradient(circle at 70% 76%,#f3dfa6 0 18px,#0000 19px),radial-gradient(circle at 18% 78%,#f3dfa6 0 12px,#0000 13px),radial-gradient(circle at 50% 50%,#e9c77d 0 46px,#0000 47px);
-  filter:drop-shadow(0 4px 0 #b98a3e);animation:splatIn .25s ease-out}
-@keyframes splatIn{from{transform:scale(.2);opacity:0}}
-.pod .icefx{position:absolute;inset:34px 0 0;border-radius:12px 12px 4px 4px;pointer-events:none;background:linear-gradient(160deg,#e6f8ffd9,#9fd6f0b3);box-shadow:inset 0 0 0 3px #fff,0 0 30px #9fd6f0;animation:splatIn .3s}
-.proj{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:6}
-.proj.pie{border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff6d8 0 38%,#e9c77d 40% 60%,#b98a3e 62%);box-shadow:0 8px 16px #0006}
-.proj.freeze,.proj.scramble{display:grid;place-items:center;font:400 86px/1 var(--f-display);color:#d7f2ff;text-shadow:0 0 18px #fff,0 0 30px #9fd6f0}
-.proj.scramble{color:var(--mustard);text-shadow:4px 4px 0 var(--plum)}
 /* line-up, bets, survivors */
 .lineup-list{display:flex;flex-direction:column;gap:12px;margin-top:6px;align-items:flex-start;min-width:520px}
 .lineup-list div{display:flex;align-items:center;gap:20px;font:700 34px/1.1 var(--f-body);opacity:0;animation:tShow .4s forwards}
@@ -380,9 +362,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .ml::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(#111 0 8px,#fff 8px 16px)}
 .mh{position:absolute;left:4px;bottom:2px;width:86px;height:60px;animation:mrun 3.2s cubic-bezier(.45,.05,.35,1) forwards}
 @keyframes mrun{to{transform:translateX(var(--d))}}
-.tpie{position:absolute;left:330px;top:300px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff6d8 0 38%,#e9c77d 40% 60%,#b98a3e 62%);opacity:0;animation:tpie .9s .5s ease-in forwards}
-@keyframes tpie{0%{opacity:1;transform:none}50%{transform:translate(-80px,-240px) rotate(160deg)}99%{opacity:1}100%{opacity:0;transform:translate(-130px,-130px) rotate(320deg)}}
-.tsplat{position:absolute;left:150px;top:176px;width:100px;height:80px;opacity:0;background:radial-gradient(circle at 50% 48%,#fff6d8 0 28px,#0000 29px),radial-gradient(circle at 25% 40%,#f3dfa6 0 20px,#0000 21px),radial-gradient(circle at 78% 36%,#f3dfa6 0 18px,#0000 19px),radial-gradient(circle at 50% 50%,#e9c77d 0 38px,#0000 39px);animation:tShow .2s 1.4s forwards}
 /* pad: bets, hearts, overlays */
 .pad .top .hp{display:flex;gap:2px;font:400 18px/1 var(--f-display);color:var(--ink)}
 .pad .top .hp i{font-style:normal}.pad .top .hp i.gone{opacity:.25}
@@ -390,30 +369,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .pad .catn{font:400 40px/1.05 var(--f-display);color:var(--mustard);text-align:center;text-wrap:balance;margin-bottom:6px}
 .pad .betb{flex:1;border:0;border-radius:22px;background:var(--mustard);color:var(--ink);font:400 30px var(--f-display);box-shadow:inset 0 -6px 0 #0003}
 .pad .betb:active{transform:scale(.97)}
-.pad .ovl{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;border-radius:30px}
-.pad .ovl.splat{background:radial-gradient(circle at 42% 44%,#fff6d8 0 92px,#0000 94px),radial-gradient(circle at 66% 60%,#f3dfa6 0 72px,#0000 74px),radial-gradient(circle at 28% 70%,#f3dfa6 0 44px,#0000 46px),radial-gradient(circle at 72% 28%,#f3dfa6 0 38px,#0000 40px),radial-gradient(circle at 50% 52%,#e9c77d 0 130px,#0000 132px);animation:splatPad 2.6s forwards}
-@keyframes splatPad{0%{transform:scale(.3);opacity:0}10%{transform:scale(1.04);opacity:1}75%{opacity:1}100%{opacity:0}}
-.pad .ovl.ice{pointer-events:auto;background:linear-gradient(160deg,#e6f8ffee,#a8dcf2dd);color:#164a63;box-shadow:inset 0 0 0 4px #fff}
-.pad .ovl.ice b{font:400 56px var(--f-display)}
-.pad .ovl.ice span{font:600 18px var(--f-body)}
-/* toddler phone */
-.pad.toddler .body{position:relative;justify-content:center}
-.pad.toddler .thow{position:absolute;left:14px;right:14px;top:12px;text-align:center;font:500 16px/1.3 var(--f-body);color:var(--cream2);text-wrap:balance}
-.pad.toddler .thow b{display:block;font:400 13px var(--f-label);letter-spacing:3px;text-transform:uppercase;color:var(--mustard);margin-bottom:4px}
 .pad .steps{text-align:left;margin:10px auto 0;padding-left:1.4em;font:500 19px/1.4 var(--f-body);max-width:280px}
 .pad .steps li{margin:6px 0}
-.pad.toddler .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;justify-items:center;align-content:center}
-.pad.toddler .tgrid.n1,.pad.toddler .tgrid.n2{grid-template-columns:1fr}
-.tgt2{width:142px;height:142px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 30%,#ffffff70 0 16%,#0000 38%),var(--seat);box-shadow:0 10px 0 #0005;font:400 70px/1 var(--f-display);color:#fff;text-shadow:3px 3px 0 #0004;transition:transform .08s,box-shadow .08s,opacity .3s}
-.tgt2:active,.tgt2.hit{transform:translateY(8px) scale(.96);box-shadow:0 2px 0 #0005}
-.pad.toddler.sleep .tgt2{opacity:.25;filter:grayscale(.7)}
-.pad.toddler .rech{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 12px var(--f-label);letter-spacing:3px;text-transform:uppercase;color:var(--cream2)}
-.pad.toddler .ring{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;transform:rotate(-90deg)}
-.pad.toddler .ring circle{fill:none;stroke-width:12}
-.pad.toddler .ring .rbg{stroke:#ffffff1c}
-.pad.toddler .ring .rfg{stroke:var(--mustard);stroke-linecap:round;transition:stroke-dashoffset var(--rd,0ms) linear!important}
-.pad.toddler .zz{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 40px var(--f-display);color:var(--cream);opacity:.8;animation:wob 2s ease-in-out infinite}
-/* solo phone pages (#pad, #toddler) */
+/* solo phone pages (#pad) */
 body.solo{background:var(--teak)}
 html:has(body.solo){overflow:hidden;overscroll-behavior:none}
 body.solo{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
@@ -529,13 +487,9 @@ const SFX={ctx:null,
   wrong(){this.tone(150,.5,'sawtooth',.12,0,105)},
   tick(){this.tone(1500,.03,'square',.04)},
   fanfare(){[523,659,784,1047].forEach((f,i)=>this.tone(f,i==3?.5:.16,'triangle',.18,i*.13))},
-  whistle(){this.tone(380,.7,'sine',.2,0,1700)},
   bang(){this.noise(.9,.7,0,900);this.tone(70,.5,'sine',.5,0,35)},
   pass(){this.tone(900,.22,'triangle',.15,0,320)},
   steal(){[880,740,622,523].forEach((f,i)=>this.tone(f,.12,'square',.07,i*.07))},
-  splat(){this.noise(.35,.6,0,500);this.tone(220,.25,'sine',.3,0,70)},
-  freeze(){[1568,1760,2093,2637].forEach((f,i)=>this.tone(f,.3,'sine',.09,i*.06))},
-  scramble(){this.tone(300,.6,'triangle',.15,0,900);this.tone(900,.6,'triangle',.1,.1,300)},
   gallop(){for(let i=0;i<8;i++)this.noise(.06,.3,i*.13,i%2?700:400)},
   win(){[523,659,784,659,784,1047].forEach((f,i)=>this.tone(f,.22,'triangle',.18,i*.16))}
 };
@@ -553,8 +507,7 @@ setInterval(()=>{const n=performance.now(),dt=Math.min(n-Clock.last,250);Clock.l
    studio  : everything on one page; in-page pads talk through a loopback
    host    : projector page; buzzers are other windows on the same device (BroadcastChannel)
    pad     : one buzzer, full screen (BroadcastChannel now; WebRTC/QR later, same messages)
-   toddler : the toddler's phone
-   Messages up:   {t:'hello'|'join'|'ans'|'bet'|'choose'|'ready'|'chaos'|'ping', ...}
+   Messages up:   {t:'hello'|'join'|'ans'|'bet'|'choose'|'ready'|'ping', ...}
    Messages down: a complete view of that player's screen (see padView), so a rejoin just resends it. */
 const JOIN_CODE=LAN.takeHash('#pad'),HASH=location.hash.slice(1); // a code from the projector's QR, taken out of the address
 const MODE=JOIN_CODE?'pad':['host','pad'].includes(HASH)?HASH:'studio';
@@ -635,12 +588,11 @@ const MIDDLE=['pick','cracker','count','wager','lives'];
 const ROUND_WORDS=['One','Two','Three','Four','Five','Six','Seven','Eight'];
 const DRAW_PTS=[500,400,300,250,200,150];
 const RACE_PRIZE=[1500,750,300];
-const TOD_RECHARGE=25000;
 const DEFAULT_NAMES=['Pat','Chris','Sam','Jo','Alex','Viv'];
 
 const H={phase:'lobby',players:[],ri:-1,qi:0,q:null,qStart:0,qDur:15000,answers:{},gen:0,next:null,banner:null,chooser:null,cracker:null,lineup:[],
-  settings:Object.assign({role:'play',length:1,sets:['general','food'],toddler:false,bots:true,sound:true},store.get('qb.settings',{}),{toddler:false}),
-  flagged:store.get('qb.flagged',[]),lastTick:0,tod:{readyAt:0,n:0},fxSeq:0};
+  settings:Object.assign({role:'play',length:1,sets:['general','food'],bots:true,sound:true},store.get('qb.settings',{})),
+  flagged:store.get('qb.flagged',[]),lastTick:0};
 // settings saved before the checkboxes held one choice, qs: general, ap or mix (both)
 if(H.settings.qs){H.settings.sets={general:['general'],ap:['ap'],mix:['general','ap']}[H.settings.qs]||['general'];delete H.settings.qs}
 if(H.settings.setsV!==2){if(H.settings.sets.includes('general')&&!H.settings.sets.includes('food'))H.settings.sets.push('food');H.settings.setsV=2}
@@ -652,7 +604,6 @@ const round=()=>ROUNDS[H.lineup[H.ri]];
 const P=id=>H.players.find(p=>p.id===id);
 const roundLen=r=>r.n;
 const live=()=>H.players.filter(p=>!p.out);
-const isTod=pid=>String(pid).startsWith('tod');
 
 const net=MODE==='host'?makeMultiHost(onHostMsg):makeLoopback(onHostMsg);
 
@@ -663,7 +614,6 @@ function banner(text,ms=2600){H.banner={text,until:Clock.v+ms};renderBanner()}
 
 /* ---- incoming ---- */
 function onHostMsg(pid,m){
-  if(isTod(pid)){if(m.t==='chaos')onToddler(m.target);else if(m.t==='hello')net.send(pid,todView());return}
   if(m.t==='hello'){const p=P(pid);net.send(pid,p?padView(p):{s:'join'});if(p&&p.away){p.away=false;sync()}return}
   if(m.t==='join'){
     let p=P(pid);
@@ -686,7 +636,7 @@ setInterval(()=>{if(MODE!=='host')return;let ch=false;const now=Date.now();
 function startGame(){
   if(H.players.length<2)return;
   H.players.forEach(p=>{Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,perm:null,fx:null,ready:false})});
-  H.ri=-1;H.tod.readyAt=Clock.v+8000;
+  H.ri=-1;
   setPhase('lineup');SFX.fanfare();sync();autoNext(7000,nextRound);
 }
 function nextRound(){
@@ -701,7 +651,7 @@ function nextRound(){
 function nextQuestion(){round().id==='wager'?startBet():ask()}
 function freshQuestion(){
   H.q=drawQuestion(round().diffs);H.answers={};
-  H.players.forEach(p=>{p.ans=null;p.ok=null;p.mult=1;p.perm=null;p.frozenUntil=0});
+  H.players.forEach(p=>{p.ans=null;p.ok=null;p.mult=1});
 }
 function ask(){
   const r=round();freshQuestion();
@@ -712,7 +662,6 @@ function canAnswer(p){if(p.out)return false;if(round()&&round().id==='cracker')r
 function onAnswer(pid,m){
   const p=P(pid);
   if(!p||H.phase!=='q'||!H.q||m.q!==H.q.id||H.answers[pid]||!canAnswer(p))return;
-  if(p.frozenUntil&&Clock.v<p.frozenUntil)return;
   const ms=Clock.v-H.qStart;
   H.answers[pid]={i:m.i|0,ms};p.ans=H.answers[pid];SFX.lock(p.seat);
   if(round().id==='cracker')return crackerAnswer(p);
@@ -855,29 +804,6 @@ function bang(){
   autoNext(4200,()=>{H.cracker=null;if(go+1<ROUNDS.cracker.goes)startCracker(go+1);else scores()});
 }
 
-/* ---- the toddler: splat, freeze or jumble any player ---- */
-function todView(){
-  const lobby=H.phase==='lobby'||H.phase==='final';
-  return {s:'toddler',charged:lobby||Clock.v>=H.tod.readyAt,readyIn:lobby?0:Math.max(0,H.tod.readyAt-Clock.v),cycle:H.tod.n,
-    targets:H.players.map(p=>({id:p.id,seat:p.seat,name:p.name}))};
-}
-function onToddler(target){
-  const t=P(target);
-  if(!H.settings.toddler)return;
-  if(H.phase==='lobby'||H.phase==='final'||!t){SFX.whistle();confetti(60);if(t){t.spinUntil=Clock.v+1000;renderStage();after(1100,()=>renderStage())}return}
-  if(Clock.v<H.tod.readyAt)return;
-  H.tod.readyAt=Clock.v+TOD_RECHARGE;H.tod.n++;
-  let kind='pie';
-  if(H.phase==='q'&&canAnswer(t)&&!H.answers[t.id])kind=pick(['freeze','scramble','pie']);
-  const id=++H.fxSeq;
-  if(kind==='pie'){const amt=Math.min(150,t.score);t.score-=amt;t.delta=-amt;t.splatUntil=Clock.v+5000;banner(`Splat! The toddler got ${t.name}${amt?`: −${amt}`:''}`,2800)}
-  if(kind==='freeze'){t.frozenUntil=Clock.v+6000;banner(`Brrr! ${t.name} is frozen for six seconds`,2800)}
-  if(kind==='scramble'){let o;do{o=shuffle([0,1,2,3])}while(o.every((v,i)=>v===i));t.perm=o;t.spinUntil=Clock.v+1000;banner(`Whoops! ${t.name}’s buttons are jumbled`,2800)}
-  t.fx={kind,id};
-  throwFx(t,kind);
-  setTimeout(()=>{SFX[kind==='pie'?'splat':kind]();sync(kind==='pie');after(6200,()=>{renderStage();if(t.fx&&t.fx.id===id)t.fx=null})},650);
-}
-
 /* ---- host controls ---- */
 function skipQuestion(){
   if(H.phase!=='q'&&H.phase!=='bet')return;
@@ -896,10 +822,10 @@ function abandon(){Join.ov=false;Clock.ev.forEach(e=>e.dead=true);Clock.ev=[];H.
   Clock.paused=false;$('#pausedOv').hidden=true;sync()}
 
 /* ============ what each pad sees ============ */
-function tutOpts(){return {lineup:H.lineup,toddler:H.settings.toddler,role:H.settings.role,bank:Bank.all.filter(inSet).length}}
+function tutOpts(){return {lineup:H.lineup,role:H.settings.role,bank:Bank.all.filter(inSet).length}}
 function padView(p){
   const r=round(),ph=H.phase;
-  const base={name:p.name,seat:p.seat,score:p.score,fx:p.fx||null,hearts:r&&r.id==='lives'&&ph!=='intro'?p.hearts:null,
+  const base={name:p.name,seat:p.seat,score:p.score,hearts:r&&r.id==='lives'&&ph!=='intro'?p.hearts:null,
     // round the table the iPad is far off, so each phone carries its place, the standings and the race
     place:ph==='lobby'||ph==='lineup'?null:placeOf(p),
     board:['intro','scores','final','raceend'].includes(ph)?boardFor(p):null,
@@ -915,8 +841,8 @@ function padView(p){
   if(ph==='q'){
     if(r.id==='lives'&&p.out)return {...base,s:'msg',h:'You’re out',p:'No hearts left. Cheer on the others!'};
     if(r.id==='cracker'&&p.id!==H.cracker.holder)return {...base,s:'watch',p:`${P(H.cracker.holder).name} has the cracker!`};
-    return {...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,x2:p.mult===2,perm:p.perm,...timeLeft(),worth:r.id==='count'&&!p.ans,holder:r.id==='cracker',
-      frozenMs:Math.max(0,(p.frozenUntil||0)-Clock.v),bet:r.id==='wager'?p.bet:0};
+    return {...base,s:'q',qid:H.q.id,text:H.q.text,opts:H.q.opts,locked:p.ans?p.ans.i:null,x2:p.mult===2,...timeLeft(),worth:r.id==='count'&&!p.ans,holder:r.id==='cracker',
+      bet:r.id==='wager'?p.bet:0};
   }
   if(ph==='reveal'){
     const ok=p.ok;let note='';
@@ -951,7 +877,6 @@ const raceFor=p=>H.players.map(q=>({n:q.name,seat:q.seat,pos:Math.min(1,q.pos||0
 const timeLeft=()=>({left:Math.max(0,H.qDur-(Clock.v-H.qStart))/SPEED,dur:H.qDur/SPEED,paused:Clock.paused});
 function sync(deltas){
   H.players.forEach(p=>net.send(p.id,padView(p)));
-  if(H.settings.toddler)net.send('tod',todView());
   renderStage(deltas);renderHost();
   if(deltas)H.players.forEach(p=>p.delta=0);
 }
@@ -974,12 +899,11 @@ function podHTML(p,s,ph,r){
   if(ph==='bang'&&H.cracker&&H.cracker.holder===p.id)cls='bad';
   if(p.out)cls+=' out';
   if(p.away)cls+=' away';
-  if(p.spinUntil>Clock.v)cls+=' spin';
   const hold=r&&r.id==='cracker'&&H.cracker&&H.cracker.holder===p.id&&ph!=='bang';
   const lives=r&&r.id==='lives'&&!['intro','scores','final','lineup'].includes(ph);
   const hearts=lives?`<div class="hearts">${[0,1,2].map(i=>`<i class="${i<p.hearts?'':'gone'}">${HEART}</i>`).join('')}</div>`:'';
   const bet=r&&r.id==='wager'&&p.bet&&['q','reveal'].includes(ph)?`<div class="bettag">${p.bet}</div>`:'';
-  return `<div class="pod s${s} ${cls}" data-pid="${p.id}"><div class="lampbar"></div>${hold?crackerSVG():''}${hearts}${bet}<div class="face"><div class="name${p.name.length>10?' long':''}">${esc(p.name)}</div><div class="score" data-score="${p.id}">${p.shown}</div></div>${p.mult===2&&ph==='q'?'<div class="x2">×2</div>':''}${ph==='lobby'&&p.ready?'<div class="rdy">✓</div>':''}${p.splatUntil>Clock.v?'<div class="splatfx"></div>':''}${p.frozenUntil>Clock.v?'<div class="icefx"></div>':''}${p.away?'<div class="awaytag">Away</div>':''}<div class="delta" data-delta="${p.id}"></div></div>`;
+  return `<div class="pod s${s} ${cls}" data-pid="${p.id}"><div class="lampbar"></div>${hold?crackerSVG():''}${hearts}${bet}<div class="face"><div class="name${p.name.length>10?' long':''}">${esc(p.name)}</div><div class="score" data-score="${p.id}">${p.shown}</div></div>${p.mult===2&&ph==='q'?'<div class="x2">×2</div>':''}${ph==='lobby'&&p.ready?'<div class="rdy">✓</div>':''}${p.away?'<div class="awaytag">Away</div>':''}<div class="delta" data-delta="${p.id}"></div></div>`;
 }
 function lampsHTML(){return `<div class="lamps" id="lamps">${'<i class="lamp"></i>'.repeat(15)}</div>`}
 function boardRows(list){
@@ -1062,19 +986,8 @@ function renderStage(deltas){
   }));
   renderBanner();
 }
-/* the toddler's missiles fly in from the corner of the studio */
-function throwFx(t,kind){
-  const pod=pods.querySelector(`.pod[data-pid="${t.id}"]`),stage=$('#stage');if(!pod||!stage)return;
-  const x=pods.offsetLeft+pod.offsetLeft+pod.offsetWidth/2,y=pods.offsetTop+pod.offsetTop+70;
-  const el=document.createElement('div');el.className='proj '+kind;el.textContent={pie:'',freeze:'❄︎',scramble:'?!'}[kind];
-  stage.appendChild(el);
-  const sx=1640,sy=980,mx=(sx+x)/2,my=Math.min(sy,y)-320;
-  const a=el.animate([{transform:`translate(${sx}px,${sy}px) rotate(0deg) scale(.6)`},{transform:`translate(${mx}px,${my}px) rotate(200deg) scale(1.1)`,offset:.5},{transform:`translate(${x}px,${y}px) rotate(400deg) scale(1)`}],{duration:650,easing:'ease-in'});
-  a.onfinish=()=>el.remove();
-}
-
 /* ---- game tutorial (plays on each phone after it joins) ----
-   o = {lineup, toddler, role, bank}: sent by the host, so a phone on another device builds the same slides */
+   o = {lineup, role, bank}: sent by the host, so a phone on another device builds the same slides */
 const mpod=(x,y,seat,name,cls='',sc='')=>`<div class="mp ${cls} s${seat}" style="left:${x}px;top:${y}px"><div class="lb"></div><div class="fc"><div class="pl ${name&&cls.includes('lit')?'on':''}">${esc(name)}</div>${sc!==''?`<div class="sc">${sc}</div>`:''}</div></div>`;
 const ROUND_ART={
   draw:()=>`<div class="lad">${DRAW_PTS.map((v,i)=>`<div class="s${(i+2)%6}"><em>${ORD(i+1)}</em><i style="width:${v/5}%;animation-delay:${.3+i*.25}s"></i><span>${v}</span></div>`).join('')}</div>`,
@@ -1103,8 +1016,6 @@ function tutSlides(o){
      art:`<div class="mph s2"><div class="bar"><span>JO</span><span>500</span></div>${['Holmfirth','Skipton','Haworth','Whitby'].map((x,i)=>`<div class="mab c${i} ${i===2?'t-ring':'t-fade'}"><span>${LETTERS[i]}</span>${x}</div>`).join('')}<div class="ll t-show" style="animation-delay:2.2s">LOCKED IN</div></div><div class="fing"></div>`}
   ];
   (o.lineup||[]).forEach((id,i,a)=>L.push({k:i===a.length-1?'The final round':`Round ${ROUND_WORDS[i]}`,t:ROUNDS[id].name,b:ROUND_TIPS[id],art:ROUND_ART[id]()}));
-  if(o.toddler)L.push({k:'Watch out',t:'The toddler strikes',b:'Our youngest contestant can <b>splat</b>, freeze or jumble any player they like. Then they have to wait a little.',
-     art:mpod(145,150,2,'Sam','lit','400')+'<div class="tpie"></div><div class="tsplat"></div><div class="dl" style="left:160px;top:282px;color:var(--coral);animation-delay:1.7s">−150</div>'});
   L.push(o.role==='host'
     ?{k:'Fair play',t:'Tonight’s quizmaster',b:'The quizmaster doesn’t play. They can skip a dodgy question, and their word on the scores is final.',
       art:`<div class="tbank"><b>${o.bank}</b><span>fact-checked questions</span><div class="tseal">${[0,1,2,3].map(i=>`<i class="c${i}">${LETTERS[i]}</i>`).join('')}</div></div>`}
@@ -1292,24 +1203,23 @@ function nudge(p,d){if(!p||H.phase==='lobby')return;d=d<0?-Math.min(-d,p.score):
 /* ============ pads ============ */
 class Pad{
   constructor(cell,pid,opts){
-    this.pid=pid;this.opts=opts;this.bot=!!opts.bot;this.view=null;this.botT=null;this.lastFx=0;this.frozenTill=0;
-    this.cell=cell;cell.innerHTML=`${opts.solo?'':`<div class="padcap"><span>${esc(opts.label)}</span>${opts.toddler?'':`<button type="button" aria-pressed="${this.bot}">Robot</button>`}</div>`}<div class="fit padfit"><div class="inner"><div class="pad"></div></div></div>`;
+    this.pid=pid;this.opts=opts;this.bot=!!opts.bot;this.view=null;this.botT=null;
+    this.cell=cell;cell.innerHTML=`${opts.solo?'':`<div class="padcap"><span>${esc(opts.label)}</span><button type="button" aria-pressed="${this.bot}">Robot</button></div>`}<div class="fit padfit"><div class="inner"><div class="pad"></div></div></div>`;
     this.el=cell.querySelector('.pad');this.fit=cell.querySelector('.fit');
     const rb=cell.querySelector('.padcap button');if(rb)rb.onclick=()=>{this.bot=!this.bot;rb.setAttribute('aria-pressed',this.bot);this.botAct()};
     this.link=opts.link?opts.link(m=>this.onMsg(m)):net.connect(pid,m=>this.onMsg(m));
     fitBox(this.fit,360,600,opts.solo?()=>innerHeight-24:null);
-    /* A tap whose finger slides a little loses its click, so buttons act on the pointer instead: answers, bets, targets and
-       toddler hits as soon as the finger lands (like a buzzer), other buttons when it lifts anywhere near where it landed.
+    /* A tap whose finger slides a little loses its click, so buttons act on the pointer instead: answers, bets and targets
+       as soon as the finger lands (like a buzzer), other buttons when it lifts anywhere near where it landed.
        The copy and join buttons wait for the click, which Safari needs for the clipboard and the camera. */
     let down=null,acted=-1e9;
     const act=b=>{acted=performance.now();this.press(b)};
-    this.el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');down=null;if(!b||b.disabled||b.matches('[data-copy],[data-rtc]'))return;if(b.matches('[data-a],[data-bet],[data-t],[data-hit]'))act(b);else down=b});
+    this.el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');down=null;if(!b||b.disabled||b.matches('[data-copy],[data-rtc]'))return;if(b.matches('[data-a],[data-bet],[data-t]'))act(b);else down=b});
     this.el.addEventListener('pointerup',e=>{const b=down;down=null;if(!b||!b.isConnected||b.disabled)return;const r=b.getBoundingClientRect(),m=30;if(e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m)act(b)});
     this.el.addEventListener('pointercancel',()=>down=null);
     this.el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&performance.now()-acted>700)this.press(b)});
     this.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')this.join()});
-    if(opts.toddler)this.render({s:'toddler',charged:true,targets:[],cycle:-1});
-    else if(opts.solo&&!opts.rtc){this.render({s:'msg',h:'Quizbuzz',p:'Looking for the studio…'});setTimeout(()=>{if(!this.view)this.render({s:'msg',h:'Quizbuzz',p:'On a phone? Scan the code on the big screen to join.'})},3000)}
+    if(opts.solo&&!opts.rtc){this.render({s:'msg',h:'Quizbuzz',p:'Looking for the studio…'});setTimeout(()=>{if(!this.view)this.render({s:'msg',h:'Quizbuzz',p:'On a phone? Scan the code on the big screen to join.'})},3000)}
     else{this.render({s:'join'});if(this.bot)setTimeout(()=>{if(!this.dead)this.join(DEFAULT_NAMES[opts.n])},200+opts.n*150)}
   }
   send(m){if(!this.dead)this.link.send(m)}
@@ -1320,17 +1230,16 @@ class Pad{
     if(v.s==='join')this.botT=setTimeout(()=>this.join(DEFAULT_NAMES[this.opts.n]),400);
     if(v.s==='tut'&&!v.ready)this.botT=setTimeout(()=>this.send({t:'ready',v:true}),rnd(4000,14000)/SPEED);
     if(v.s==='bet')this.botT=setTimeout(()=>this.send({t:'bet',v:pick(v.opts)}),rnd(1200,6000)/SPEED);
-    if(v.s==='q'&&v.locked==null){this.botT=setTimeout(()=>{const k=window.__cheat(v.qid);const i=k>=0&&Math.random()<.6?k:Math.floor(Math.random()*4);this.answer(i)},(rnd(1500,9000)+(v.frozenMs||0))/SPEED)}
+    if(v.s==='q'&&v.locked==null){this.botT=setTimeout(()=>{const k=window.__cheat(v.qid);const i=k>=0&&Math.random()<.6?k:Math.floor(Math.random()*4);this.answer(i)},rnd(1500,9000)/SPEED)}
     if(v.s==='choose')this.botT=setTimeout(()=>this.send({t:'choose',target:pick(v.targets).id}),rnd(900,2600)/SPEED);
   }
-  answer(i){const v=this.view;if(!v||v.s!=='q'||v.locked!=null||performance.now()<this.frozenTill)return;v.locked=i;this.render(v);this.send({t:'ans',q:v.qid,i})}
+  answer(i){const v=this.view;if(!v||v.s!=='q'||v.locked!=null)return;v.locked=i;this.render(v);this.send({t:'ans',q:v.qid,i})}
   press(b){
     if(b.dataset.a!=null)this.answer(+b.dataset.a);
     else if(b.dataset.t)this.send({t:'choose',target:b.dataset.t});
     else if(b.dataset.bet)this.send({t:'bet',v:+b.dataset.bet});
-    else if(b.dataset.hit){this.send({t:'chaos',target:b.dataset.hit});b.classList.add('hit');if(this.view&&this.view.charged&&this.view.cycle>=0){this.view.charged=false;this.view.readyIn=TOD_RECHARGE;this.view.cycle+=.5;setTimeout(()=>this.render(this.view),350)}}
     else if(b.dataset.copy!=null){navigator.clipboard.writeText(this.view.code).then(()=>b.textContent='Copied',()=>b.textContent='Couldn’t copy')}
-    else if(b.dataset.rtc){if(this.link.g)return;if(b.dataset.rtc==='tod')this.pid='tod';this.link.g=makeRtcGuest(this.pid,this.opts.rtc,m=>this.onMsg(m));this.link.g.connect()}
+    else if(b.dataset.rtc){if(this.link.g)return;this.link.g=makeRtcGuest(this.pid,this.opts.rtc,m=>this.onMsg(m));this.link.g.connect()}
     else if(b.classList.contains('go'))this.join();
     else if(b.dataset.tut){const L=padSlides(this.view).length,d=b.dataset.tut;if(d==='ready'){this.send({t:'ready',v:true});return}if(d==='again'){this.ti=0;this.send({t:'ready',v:false});return}this.ti=Math.max(0,Math.min(L-1,(this.ti||0)+(d==='next'?1:-1)));this.render(this.view)}
   }
@@ -1347,12 +1256,10 @@ class Pad{
   render(v){
     const el=this.el;
     let key=null;
-    if(v.s==='tut')key=['tut',this.ti||0,v.ready,v.name,(v.lineup||[]).join(),v.toddler,v.role].join('|');
-    if(v.s==='toddler')key=['tod',v.cycle,v.charged,v.targets.map(t=>t.id+t.name).join()].join('|');
+    if(v.s==='tut')key=['tut',this.ti||0,v.ready,v.name,(v.lineup||[]).join(),v.role].join('|');
     if(key&&el.dataset.key===key){const s=el.querySelector('.top .s');if(s)s.textContent=v.score;return}
     if(key)el.dataset.key=key;else delete el.dataset.key;
     clearTimeout(this.reT);
-    if(v.s==='toddler')return this.renderToddler(v);
     const seat=v.seat!=null?` s${v.seat}`:'';el.className='pad'+seat;
     const hearts=v.hearts!=null?`<span class="hp">${[0,1,2].map(i=>`<i class="${i<v.hearts?'':'gone'}">${HEART}</i>`).join('')}</span>`:'';
     const top=v.name?`<div class="top"><span class="n">${esc(v.name)}</span>${hearts}${v.place?`<span class="pl">${v.place}</span>`:''}<span class="s">${v.score}</span></div>`:`<div class="top"><span class="n">${esc(this.opts.label||'Buzzer')}</span><span class="s"></span></div>`;
@@ -1370,12 +1277,8 @@ class Pad{
     else if(v.s==='watch')body=`<div class="msg">${crackerSVG().replace('class="cracker wob"','class="wob" width="220"')}<p>${esc(v.p)}</p></div>`;
     else if(v.s==='bet')body=padTimer(v)+`<div class="cat2">The category is</div><div class="catn">${esc(v.cat)}</div><div class="cat2">How much will you bet?</div>${v.opts.map(o=>`<button type="button" class="betb" data-bet="${o}">${o===v.score&&o>100?`All in · ${o}`:o}</button>`).join('')}`;
     else if(v.s==='q'){
-      if(v.frozenMs>0)this.frozenTill=performance.now()+v.frozenMs;
-      const frozen=performance.now()<this.frozenTill;
       if(v.locked!=null)el.classList.add('locked');
-      const order=v.perm||[0,1,2,3];
-      body=padTimer(v)+`<div class="pq">${esc(v.text)}</div>${order.map(i=>`<button type="button" class="ab c${i}${v.locked===i?' mine':''}" data-a="${i}" ${v.locked!=null||frozen?'disabled':''}><span class="let">${LETTERS[i]}</span><span>${esc(v.opts[i])}</span></button>`).join('')}<div class="lockline">${v.locked!=null?'Locked in':v.holder?'You have the cracker!':v.perm?'Your buttons are jumbled!':v.bet?`Your bet: ${v.bet}`:v.x2?'Double points!':''}</div>`;
-      if(frozen){body+=`<div class="ovl ice"><b>Frozen!</b><span>The toddler got you</span></div>`;this.reT=setTimeout(()=>this.render(this.view),this.frozenTill-performance.now()+30)}
+      body=padTimer(v)+`<div class="pq">${esc(v.text)}</div>${[0,1,2,3].map(i=>`<button type="button" class="ab c${i}${v.locked===i?' mine':''}" data-a="${i}" ${v.locked!=null?'disabled':''}><span class="let">${LETTERS[i]}</span><span>${esc(v.opts[i])}</span></button>`).join('')}<div class="lockline">${v.locked!=null?'Locked in':v.holder?'You have the cracker!':v.bet?`Your bet: ${v.bet}`:v.x2?'Double points!':''}</div>`;
     }
     else if(v.s==='verdict'){
       const mark={ok:'✓',bad:'✗',none:'–'}[v.ok];
@@ -1384,19 +1287,6 @@ class Pad{
     else if(v.s==='choose')body=`<div class="msg" style="margin:0"><h2 style="font-size:32px">${esc(v.prompt)}</h2></div>${v.targets.map(t=>`<button type="button" class="tgt s${t.seat}" data-t="${t.id}"><span>${esc(t.name)}</span><span>${t.score}</span></button>`).join('')}`;
     el.innerHTML=top+`<div class="body">${body}</div>`;
     this.runTimer(v);
-    if(v.fx&&v.fx.id!==this.lastFx){this.lastFx=v.fx.id;if(v.fx.kind==='pie'){const o=document.createElement('div');o.className='ovl splat';el.appendChild(o);setTimeout(()=>o.remove(),2700)}}
-  }
-  renderToddler(v){
-    const el=this.el;el.className='pad toddler'+(v.charged?'':' sleep');
-    const t=v.targets||[];
-    const circles=t.length?`<div class="tgrid n${t.length}">${t.map(x=>`<button type="button" class="tgt2 s${x.seat}" data-hit="${x.id}" ${v.charged?'':'disabled'} aria-label="${esc(x.name)}">${esc(x.name.slice(0,1).toUpperCase())}</button>`).join('')}</div>`
-      :`<button type="button" class="bigred" data-hit="none" aria-label="Big button">Boo!</button>`;
-    const C=659.7,p0=Math.max(0,Math.min(1,1-(v.readyIn||0)/TOD_RECHARGE));
-    const ring=v.charged?'':`<svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="105" class="rbg"/><circle cx="110" cy="110" r="105" class="rfg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-p0)}px"/></svg><div class="zz">z z z</div>`;
-    const how=t.length?(v.charged?'Tap a player to throw a custard pie at them, freeze their buttons or jumble their answers':'Wait for the ring to fill, then tap someone again'):'Tap the big button for confetti. In the game, there’s one button for each player to attack';
-    el.innerHTML=`<div class="body"><div class="thow"><b>Toddler’s phone</b>${how}</div>${circles}${ring}<div class="rech">${v.charged?(t.length?'Tap someone!':'Tap the button!'):'Recharging'}</div></div>`;
-    const fg=el.querySelector('.rfg');if(fg)requestAnimationFrame(()=>requestAnimationFrame(()=>{fg.style.setProperty('--rd',(v.readyIn||0)+'ms');fg.style.strokeDashoffset="0px"}));
-    if(!v.charged&&v.readyIn>0)this.reT=setTimeout(()=>{this.view={...v,charged:true,readyIn:0};this.render(this.view)},v.readyIn+60);
   }
 }
 
@@ -1413,8 +1303,7 @@ addEventListener('orientationchange',()=>[100,300,700].forEach(t=>setTimeout(lay
 let pads=[];
 function buildPads(){
   if(MODE!=='studio')return;
-  const want=6+(H.settings.toddler?1:0);
-  if(pads.length===want&&pads.botsSetting===H.settings.bots&&pads.role===H.settings.role)return;
+  if(pads.length===6&&pads.botsSetting===H.settings.bots&&pads.role===H.settings.role)return;
   if(H.phase!=='lobby'&&pads.length)return;
   const grid=$('#pads');
   pads.forEach(p=>{p.dead=true;clearTimeout(p.botT)});
@@ -1425,23 +1314,20 @@ function buildPads(){
     const human=n===0&&H.settings.role==='play';
     pads.push(new Pad(cell,'p'+(n+1),{n,label:human?'Pad 1 · you':`Pad ${n+1}`,name:DEFAULT_NAMES[n],bot:H.settings.bots&&!human}));
   }
-  if(H.settings.toddler){const cell=document.createElement('div');cell.className='padcell';grid.appendChild(cell);pads.push(new Pad(cell,'tod',{label:'Toddler',toddler:true}))}
   pads.botsSetting=H.settings.bots;pads.role=H.settings.role;
   H.players.forEach(p=>net.send(p.id,padView(p)));
-  if(H.settings.toddler)net.send('tod',todView());
 }
 
 /* offline: on a real host (jermolene.com) the page caches itself; inside the Claude artifact this is skipped */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* ============ start-up by mode ============ */
-function guestId(kind,persist){
-  if(kind==='toddler')return 'tod';
+function guestId(persist){
   const S=persist?localStorage:sessionStorage; // phones keep their id so a rejoin gets the same podium; windows on one iPad each need their own
   let id=null;try{id=S.getItem('qb.pid')}catch(e){}
   if(!id){id='g'+Math.random().toString(36).slice(2,9);try{S.setItem('qb.pid',id)}catch(e){}}
   return id;
 }
-if(MODE==='pad'||MODE==='toddler'){
+if(MODE==='pad'){
   document.body.classList.add('solo');
   // no pinch, pan or bounce on a buzzer (touch-action covers the rest)
   for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault());
@@ -1449,12 +1335,12 @@ if(MODE==='pad'||MODE==='toddler'){
   $('#app').hidden=true;
   const cell=document.createElement('div');cell.className='solocell';document.body.appendChild(cell);
   if(JOIN_CODE){ // opened from the projector's QR: connect over the LAN
-    const pid=guestId('pad',true);
+    const pid=guestId(true);
     const pad=new Pad(cell,pid,{solo:true,label:'Buzzer',rtc:JOIN_CODE,link:cb=>{const L={g:null,send:m=>L.g&&L.g.send(m)};return L}});
     pad.render({s:'rtcjoin'});window.__soloPad=pad;
   } else {
-    const pid=guestId(MODE);
-    new Pad(cell,pid,{solo:true,toddler:MODE==='toddler',label:MODE==='toddler'?'Toddler':'Buzzer',link:cb=>makeChannelGuest(pid,cb)});
+    const pid=guestId();
+    new Pad(cell,pid,{solo:true,label:'Buzzer',link:cb=>makeChannelGuest(pid,cb)});
   }
 } else {
   fitBox($('#stageFit'),1600,900,()=>Math.max(260,innerHeight*(MODE==='host'?.8:.62)));

@@ -12,6 +12,6 @@ Changed: `quizbuzz/build-hook.mjs` no longer adds jermolene.com's service worker
 
 Question sets: removed Bluey & Duggee, British Beers, Modern Family and Animals for Children. Added Titanic (`titanic`) and The Real Housewives (`rhw`), written for this fork and checked against sources (logs alongside).
 
-Toddler button: switched off and its lobby setting, join button and `#toddler` page removed. The code behind it in `src/index.html` is still there, unreachable, to keep the fork close to upstream.
+Toddler button: removed entirely from `src/index.html` (the setting, the phone page, the attacks, their styles and sounds).
 
 The scripts in `quizbuzz/tests/` expect upstream's `quizbuzz-standalone.html` and do not run here as they are.

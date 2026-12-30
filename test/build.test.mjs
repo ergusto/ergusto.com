@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { Script } from 'node:vm'
 import { build, buildQuiz } from '../build.mjs'
 import { bank } from '../quiz-src/quizbuzz/build-hook.mjs'
 
@@ -24,11 +25,17 @@ test('quiz builds into one self-contained page', async () => {
     assert.ok(!html.includes(leftover), leftover)
 })
 
-test('quiz offers no toddler button', async () => {
+test('every script in the built quiz parses', async () => {
   const html = await buildQuiz()
-  for (const entryPoint of ['Toddler button', 'toddler’s phone</button>', '#toddler for the toddler', "'host','pad','toddler'", 'toddler button with real power'])
-    assert.ok(!html.includes(entryPoint), entryPoint)
-  assert.match(html, /store\.get\('qb\.settings',\{\}\),\{toddler:false\}\)/)
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1])
+  assert.ok(scripts.length >= 4)
+  for (const code of scripts) assert.doesNotThrow(() => new Script(code))
+})
+
+test('quiz has no toddler feature left in it', async () => {
+  const html = await buildQuiz()
+  for (const trace of [/todd/i, /todView|isTod|TOD_/, /chaos/, /frozen/i, /splat/i, /data-hit/, /scramble\(/])
+    assert.doesNotMatch(html, trace)
 })
 
 test('question bank decodes', async () => {
