@@ -19,6 +19,7 @@ test('quiz builds into one self-contained page', async () => {
   const html = await buildQuiz()
   assert.match(html, /^<!doctype html>/)
   assert.match(html, /<title>Quizbuzz<\/title>/)
+  assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="/favicon.svg">'))
   for (const leftover of ['__BANK__', '/*__FONTS__*/', 'data-inline', '../pwa.js', 'manifest.webmanifest', 'toy-category'])
     assert.ok(!html.includes(leftover), leftover)
 })
