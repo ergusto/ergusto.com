@@ -44,7 +44,7 @@ export async function build() {
   await rm(dist, { recursive: true, force: true })
   await cp(join(root, 'site'), dist, { recursive: true })
   await mkdir(join(dist, 'fonts'))
-  await mkdir(join(dist, 'quiz'))
+  await mkdir(join(dist, 'quiz'), { recursive: true })
   await copyFile(
     join(root, 'node_modules/@fontsource-variable/archivo/files', archivoFile),
     join(dist, 'fonts', archivoFile),

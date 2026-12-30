@@ -56,6 +56,13 @@ export async function before(html, {dir}) {
 
 const META = `<meta name="description" content="A family quiz show: a 1960s TV studio on the big screen, a buzzer on everyone's phone, joined by QR code over the same Wi-Fi">
 <meta name="theme-color" content="#1d1411">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ergusto.com/quiz/">
+<meta property="og:title" content="Quizbuzz">
+<meta property="og:description" content="A family quiz show: a 1960s TV studio on the big screen and a buzzer on everyone's phone">
+<meta property="og:image" content="https://ergusto.com/quiz/og.png">
+<meta property="og:image:alt" content="The Quizbuzz studio: a 1960s TV set with five contestants' podiums">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 `;
 export function after(body) {

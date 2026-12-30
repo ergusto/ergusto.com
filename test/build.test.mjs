@@ -74,3 +74,12 @@ test('themed sets are the ones this fork offers', async () => {
   assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw'])
   for (const code of offered) assert.match(source, new RegExp(`[{,]${code}:'`), code)
 })
+
+test('quiz has a share preview', async () => {
+  await build()
+  const html = readFileSync(join(dist, 'quiz/index.html'), 'utf8')
+  assert.ok(html.includes('<meta property="og:image" content="https://ergusto.com/quiz/og.png">'))
+  assert.ok(html.includes('<meta property="og:title" content="Quizbuzz">'))
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'))
+  assert.ok(existsSync(join(dist, 'quiz/og.png')))
+})
