@@ -40,3 +40,10 @@ test('site is assembled', async () => {
   assert.equal(home.match(/href="\/quiz\/"/g).length, 2)
   assert.ok(!/fergus|ruston/i.test(home))
 })
+
+test('published quiz carries its licence notices', async () => {
+  await build()
+  const notices = readFileSync(join(dist, 'quiz/LICENSE.txt'), 'utf8')
+  for (const holder of ['Jermolene Blog', 'Kazuhiko Arase', 'Apache License', 'SIL OPEN FONT LICENSE', 'Jost', 'Michroma', 'Shrikhand'])
+    assert.ok(notices.includes(holder), holder)
+})
