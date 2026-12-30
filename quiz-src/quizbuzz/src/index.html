@@ -635,7 +635,7 @@ setInterval(()=>{if(MODE!=='host')return;let ch=false;const now=Date.now();
 /* ---- game flow ---- */
 function startGame(){
   if(H.players.length<2)return;
-  H.players.forEach(p=>{Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,perm:null,fx:null,ready:false})});
+  H.players.forEach(p=>{Object.assign(p,{score:0,shown:0,ans:null,ok:null,out:false,hearts:0,bet:0,pos:0,place:0,mult:1,ready:false})});
   H.ri=-1;
   setPhase('lineup');SFX.fanfare();sync();autoNext(7000,nextRound);
 }
