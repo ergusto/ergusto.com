@@ -68,10 +68,10 @@ test('published quiz carries its licence notices', async () => {
 test('themed sets are the ones this fork offers', async () => {
   const perSet = Object.groupBy(decodeBank(await bank(quizDir)), (q) => q.c)
   for (const removed of ['kids', 'beer', 'modfam', 'animals']) assert.equal(perSet[removed], undefined, removed)
-  for (const added of ['titanic', 'rhw']) assert.ok(perSet[added]?.length >= 41, `${added}: ${perSet[added]?.length}`)
+  for (const added of ['titanic', 'rhw', 'friends', 'office']) assert.ok(perSet[added]?.length >= 60, `${added}: ${perSet[added]?.length}`)
   const source = readFileSync(join(quizDir, 'src/index.html'), 'utf8')
   const offered = JSON.parse(source.match(/const THEMES=(\[[^\]]*\])/)[1].replaceAll("'", '"'))
-  assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw'])
+  assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw', 'friends', 'office'])
   for (const code of offered) assert.match(source, new RegExp(`[{,]${code}:'`), code)
 })
 
@@ -83,3 +83,14 @@ test('quiz has a share preview', async () => {
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'))
   assert.ok(existsSync(join(dist, 'quiz/og.png')))
 })
+
+test('every Mastermind subject has twenty questions at each level', async () => {
+  const perSubject = Object.groupBy(decodeBank(await bank(quizDir)), (q) => q.c)
+  assert.equal(Object.keys(perSubject).length, 17)
+  for (const [subject, questions] of Object.entries(perSubject))
+    for (const level of [1, 2, 3]) {
+      const count = questions.filter((q) => q.d === level).length
+      assert.ok(count >= 20, `${subject} level ${level}: ${count}`)
+    }
+})
+
