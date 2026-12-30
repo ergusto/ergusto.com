@@ -54,7 +54,7 @@ export async function before(html, {dir}) {
   return html.replace('__BANK__', () => enc).replace('/*__FONTS__*/', () => faces);
 }
 
-const META = `<meta name="description" content="A family quiz show: a 1960s TV studio on the big screen, a buzzer on everyone's phone, joined by QR code over the same Wi-Fi, and a toddler button with real power">
+const META = `<meta name="description" content="A family quiz show: a 1960s TV studio on the big screen, a buzzer on everyone's phone, joined by QR code over the same Wi-Fi">
 <meta name="theme-color" content="#1d1411">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 `;

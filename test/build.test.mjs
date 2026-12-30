@@ -24,6 +24,13 @@ test('quiz builds into one self-contained page', async () => {
     assert.ok(!html.includes(leftover), leftover)
 })
 
+test('quiz offers no toddler button', async () => {
+  const html = await buildQuiz()
+  for (const entryPoint of ['Toddler button', 'toddler’s phone</button>', '#toddler for the toddler', "'host','pad','toddler'", 'toddler button with real power'])
+    assert.ok(!html.includes(entryPoint), entryPoint)
+  assert.match(html, /store\.get\('qb\.settings',\{\}\),\{toddler:false\}\)/)
+})
+
 test('question bank decodes', async () => {
   const questions = decodeBank(await bank(quizDir))
   assert.ok(questions.length > 1000)
@@ -48,4 +55,14 @@ test('published quiz carries its licence notices', async () => {
   const notices = readFileSync(join(dist, 'quiz/LICENSE.txt'), 'utf8')
   for (const holder of ['Jermolene Blog', 'Kazuhiko Arase', 'Apache License', 'SIL OPEN FONT LICENSE', 'Jost', 'Michroma', 'Shrikhand'])
     assert.ok(notices.includes(holder), holder)
+})
+
+test('themed sets are the ones this fork offers', async () => {
+  const perSet = Object.groupBy(decodeBank(await bank(quizDir)), (q) => q.c)
+  for (const removed of ['kids', 'beer', 'modfam', 'animals']) assert.equal(perSet[removed], undefined, removed)
+  for (const added of ['titanic', 'rhw']) assert.ok(perSet[added]?.length >= 41, `${added}: ${perSet[added]?.length}`)
+  const source = readFileSync(join(quizDir, 'src/index.html'), 'utf8')
+  const offered = JSON.parse(source.match(/const THEMES=(\[[^\]]*\])/)[1].replaceAll("'", '"'))
+  assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw'])
+  for (const code of offered) assert.match(source, new RegExp(`[{,]${code}:'`), code)
 })
