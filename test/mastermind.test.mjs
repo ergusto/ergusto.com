@@ -31,7 +31,7 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
       await tab.waitForTimeout(40)
     }
 
-    const players = await tab.evaluate('H.players.map((p) => ({ id: p.id, name: p.name, subject: p.subject, score: p.score, ms: p.mmMs }))')
+    const players = await tab.evaluate('H.players.map((p) => ({ id: p.id, name: p.name, subject: p.subject, score: p.score, right: p.mmRight, ms: p.mmMs }))')
     const stage = await tab.evaluate("document.querySelector('#screen').innerText")
     assert.deepEqual(errors, [])
     for (const phase of ['mmpick', 'intro', 'q', 'reveal', 'mmdone', 'final']) assert.ok(phases.has(phase), phase)
@@ -43,14 +43,36 @@ test('a Mastermind game gives each player ten questions on their subject', { tim
       const theirs = questions.filter((q) => q.chair === player.id)
       assert.equal(theirs.length, 10, player.name)
       assert.ok(theirs.every((q) => q.c === player.subject), player.name)
-      assert.ok(player.score >= 0 && player.score <= 10, player.name)
+      assert.equal(player.score, player.right * 200, player.name)
+      assert.ok(player.right >= 0 && player.right <= 10, player.name)
     }
 
+    assert.ok(players.some((p) => p.score > 0))
     const ranked = [...players].sort((a, b) => b.score - a.score || a.ms - b.ms)
     const positions = ranked.map((p) => stage.indexOf(p.name))
     assert.ok(positions.every((at) => at >= 0))
     assert.deepEqual(positions.slice(1), [...positions.slice(1)].sort((a, b) => a - b))
     assert.ok(stage.toLowerCase().includes('titanic'))
+  } finally {
+    await browser.close()
+  }
+})
+
+test('the practice studio has as many robots as the lobby setting says', { timeout: 60_000 }, async () => {
+  const page = join(mkdtempSync(join(tmpdir(), 'quiz-')), 'index.html')
+  writeFileSync(page, await buildQuiz())
+  const browser = await chromium.launch({ channel: 'chrome' })
+  try {
+    const tab = await browser.newPage({ viewport: { width: 1180, height: 900 } })
+    await tab.goto(`file://${page}?speed=20`)
+    await tab.waitForFunction('H.players.length === 5')
+    await tab.click('button[data-set="bots"][data-val="2"]')
+    await tab.waitForTimeout(1500)
+    assert.equal(await tab.evaluate('pads.filter((p) => p.bot).length'), 2)
+    assert.equal(await tab.evaluate('H.players.length'), 2)
+    assert.equal(await tab.evaluate('document.querySelectorAll("#pads .padcell").length'), 6)
+    await tab.click('button[data-set="bots"][data-val="0"]')
+    assert.equal(await tab.evaluate('pads.filter((p) => p.bot).length'), 0)
   } finally {
     await browser.close()
   }

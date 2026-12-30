@@ -12,7 +12,7 @@ A second game in Quizbuzz: each player picks a specialist subject, answers ten q
 - When the host starts a Mastermind game, each player picks a subject on their phone: any question set or general category in the bank. Players who do not pick in 30 seconds get one at random.
 - Players may share a subject. Nobody is asked a question already asked in that game; a subject closes when it cannot give another player ten.
 - Players take turns in seat order. The one in the chair gets ten multiple-choice questions, 15 seconds each, on their own phone. The stage shows each question and the result. The others watch.
-- One point per correct answer. Ties are broken by the lower total answering time; an unanswered question counts as the full 15 seconds.
+- 200 points per correct answer. Ties are broken by the lower total answering time; an unanswered question counts as the full 15 seconds.
 - A final board shows every player's score and subject.
 - Robots in the practice studio pick subjects at random.
 
