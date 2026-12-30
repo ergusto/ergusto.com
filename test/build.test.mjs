@@ -32,10 +32,11 @@ test('every script in the built quiz parses', async () => {
   for (const code of scripts) assert.doesNotThrow(() => new Script(code))
 })
 
-test('quiz has no toddler feature left in it', async () => {
+test('quiz offers no toddler button', async () => {
   const html = await buildQuiz()
-  for (const trace of [/todd/i, /todView|isTod|TOD_/, /chaos/, /frozen/i, /splat/i, /data-hit/, /scramble\(/, /[,{]perm:null|[,{]fx:null/])
-    assert.doesNotMatch(html, trace)
+  for (const entryPoint of ['Toddler button', 'toddler’s phone</button>', '#toddler for the toddler', "'host','pad','toddler'", 'toddler button with real power'])
+    assert.ok(!html.includes(entryPoint), entryPoint)
+  assert.match(html, /store\.get\('qb\.settings',\{\}\),\{toddler:false\}\)/)
 })
 
 test('question bank decodes', async () => {
