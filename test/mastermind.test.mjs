@@ -109,3 +109,31 @@ test('a Random level asks about 35% easy, 45% medium and 20% hard questions', { 
     await browser.close()
   }
 })
+
+test('skipping in Mastermind brings skipped questions back when a subject runs dry', { timeout: 90_000 }, async () => {
+  const page = join(mkdtempSync(join(tmpdir(), 'quiz-')), 'index.html')
+  writeFileSync(page, await buildQuiz())
+  const browser = await chromium.launch({ channel: 'chrome' })
+  try {
+    const tab = await browser.newPage({ viewport: { width: 1180, height: 900 } })
+    const errors = []
+    tab.on('pageerror', (error) => errors.push(String(error)))
+    await tab.goto(`file://${page}?speed=20`)
+    await tab.click('button[data-set="game"][data-val="mm"]')
+    await tab.waitForFunction('H.players.length === 5')
+    await tab.click('#bStart')
+    await tab.waitForFunction("H.phase === 'q' && H.mm.chair", null, { timeout: 60_000 })
+    const after = await tab.evaluate(() => {
+      const chair = P(H.mm.chair)
+      if (!Clock.paused) togglePause()
+      const unasked = Bank.all.filter((q) => q.c === chair.subject && (!chair.level || q.d === chair.level) && !H.mm.asked.has(q.id))
+      unasked.slice(2).forEach((q) => H.mm.asked.add(q.id))
+      for (let i = 0; i < 5; i++) skipQuestion()
+      return { phase: H.phase, onSubject: H.q.c === chair.subject }
+    })
+    assert.deepEqual(after, { phase: 'q', onSubject: true })
+    assert.deepEqual(errors, [])
+  } finally {
+    await browser.close()
+  }
+})
