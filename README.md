@@ -10,8 +10,6 @@ Quiz features that aren't in [Jermolene/blog](https://github.com/Jermolene/blog)
 - **Music: 60s to Now:** a 100-question subject pitched at people born in the early 1990s.
 - **Early 90s retune (temporary):** 124 older-audience questions are swapped for ones that generation would know.
 
-Offered upstream and waiting: the Titanic set about the 1997 film ([pull request 7](https://github.com/Jermolene/blog/pull/7)).
-
 A static site on Cloudflare. `site/` holds the home page and 404. The quiz at `/quiz/` is built from a fork of [Jermolene/blog/toys-src/quizbuzz](https://github.com/Jermolene/blog/tree/master/toys-src/quizbuzz).
 
 ## Commands
