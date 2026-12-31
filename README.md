@@ -1,5 +1,15 @@
 # ergusto.com
 
+## Only in this fork
+
+Quiz features that aren't in [Jermolene/blog](https://github.com/Jermolene/blog). They stay here: never include them, or this list, in a pull request to Jermolene/blog. Update the list with every change to the fork. The same list is in the READMEs of [ergusto/ergusto.com](https://github.com/ergusto/ergusto.com) and [ergusto/jermolene-blog](https://github.com/ergusto/jermolene-blog/tree/ergusto).
+
+- **Subject label on phones:** the subject shows above every question.
+- **Fewer question sets:** no Bluey & Duggee, Animals for Children, Modern Family or British Beers.
+- **Toddler button switched off:** the code is still there.
+
+Offered upstream and waiting: the Titanic set about the 1997 film ([pull request 7](https://github.com/Jermolene/blog/pull/7)).
+
 A static site on Cloudflare. `site/` holds the home page and 404. The quiz at `/quiz/` is built from a fork of [Jermolene/blog/toys-src/quizbuzz](https://github.com/Jermolene/blog/tree/master/toys-src/quizbuzz).
 
 ## Commands
