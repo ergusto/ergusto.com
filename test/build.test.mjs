@@ -94,3 +94,9 @@ test('every Mastermind subject has twenty questions at each level', async () => 
     }
 })
 
+
+test('the Titanic set is about the film, not the ship', async () => {
+  const titanic = decodeBank(await bank(quizDir)).filter((q) => q.c === 'titanic')
+  const aboutTheShip = titanic.filter((q) => /\bthe Titanic\b|Lusitania/.test(q.q))
+  assert.deepEqual(aboutTheShip.map((q) => q.q), [])
+})
