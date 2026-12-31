@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { Script } from 'node:vm'
@@ -68,10 +69,10 @@ test('published quiz carries its licence notices', async () => {
 test('themed sets are the ones this fork offers', async () => {
   const perSet = Object.groupBy(decodeBank(await bank(quizDir)), (q) => q.c)
   for (const removed of ['kids', 'beer', 'modfam', 'animals']) assert.equal(perSet[removed], undefined, removed)
-  for (const added of ['titanic', 'rhw', 'friends', 'office']) assert.ok(perSet[added]?.length >= 60, `${added}: ${perSet[added]?.length}`)
+  for (const added of ['titanic', 'rhw', 'friends', 'office', 'tunes']) assert.ok(perSet[added]?.length >= 60, `${added}: ${perSet[added]?.length}`)
   const source = readFileSync(join(quizDir, 'src/index.html'), 'utf8')
   const offered = JSON.parse(source.match(/const THEMES=(\[[^\]]*\])/)[1].replaceAll("'", '"'))
-  assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw', 'friends', 'office'])
+  assert.deepEqual(offered, ['food', 'nature', 'xmusic', 'ap', 'peep', 'titanic', 'rhw', 'friends', 'office', 'tunes'])
   for (const code of offered) assert.match(source, new RegExp(`[{,]${code}:'`), code)
 })
 
@@ -86,7 +87,7 @@ test('quiz has a share preview', async () => {
 
 test('every Mastermind subject has twenty questions at each level', async () => {
   const perSubject = Object.groupBy(decodeBank(await bank(quizDir)), (q) => q.c)
-  assert.equal(Object.keys(perSubject).length, 17)
+  assert.equal(Object.keys(perSubject).length, 18)
   for (const [subject, questions] of Object.entries(perSubject))
     for (const level of [1, 2, 3]) {
       const count = questions.filter((q) => q.d === level).length
@@ -99,4 +100,21 @@ test('the Titanic set is about the film, not the ship', async () => {
   const titanic = decodeBank(await bank(quizDir)).filter((q) => q.c === 'titanic')
   const aboutTheShip = titanic.filter((q) => /\bthe Titanic\b|Lusitania/.test(q.q))
   assert.deepEqual(aboutTheShip.map((q) => q.q), [])
+})
+
+test('questions marked for an older audience are left out of the bank', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'bank-'))
+  mkdirSync(join(dir, 'questions/verified'), { recursive: true })
+  mkdirSync(join(dir, 'questions/themes'), { recursive: true })
+  const general = (c, q, extra = {}) => ({ c, d: 1, q, a: ['a', 'b', 'c', 'd'], k: 0, ...extra })
+  for (const c of ['hist', 'geo', 'tv', 'film', 'music', 'food', 'words', 'sci', 'xmas']) {
+    const questions = [general(c, `kept ${c}`), general(c, `new ${c}`, { audience: '90s' })]
+    if (c === 'tv') questions.push(general(c, 'old telly', { audience: 'older' }))
+    writeFileSync(join(dir, `questions/verified/${c}.json`), JSON.stringify(questions))
+  }
+  const themed = (question, extra = {}) => ({ subcategory: 's', question, answer: 'a', wrong: ['b', 'c', 'd'], ...extra })
+  writeFileSync(join(dir, 'questions/themes/set.json'), JSON.stringify({ code: 'set', category: 'Set', questions: [themed('kept set'), themed('old set', { audience: 'older' })] }))
+  const asked = decodeBank(await bank(dir)).map((q) => q.q)
+  assert.ok(asked.includes('kept tv') && asked.includes('new tv') && asked.includes('kept set'))
+  assert.ok(!asked.includes('old telly') && !asked.includes('old set'))
 })
