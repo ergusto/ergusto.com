@@ -1,6 +1,6 @@
 # ergusto.com
 
-A static site on Cloudflare. `site/` holds the home page and 404. The quiz at `/quiz/` is built from a fork of [Jermolene/blog](https://github.com/Jermolene/blog).
+A static site on Cloudflare. `site/` holds the home page and 404. The quiz at `/quiz/` is built from a fork of [Jermolene/blog/toys-src/quizbuzz](https://github.com/Jermolene/blog/tree/master/toys-src/quizbuzz).
 
 ## Commands
 
